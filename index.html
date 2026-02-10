@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>Relatório — Pedreiras (SP) | PT</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0a0f1c;
+      --card-glass: rgba(255,255,255,0.03);
+      --primary: #3b82f6;
+      --accent: #38bdf8;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --border: rgba(255,255,255,0.08);
+      --glow: rgba(59,130,246,0.40);
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(circle at top left, var(--bg-dark), #000);
+      color: var(--text);
+      padding: 2rem;
+      min-height: 100vh;
+    }
+    .pagina {
+      max-width: 1080px;
+      margin: 2rem auto;
+      padding: 2.5rem 3rem;
+      background: var(--card-glass);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      backdrop-filter: blur(30px);
+      box-shadow: 0 0 30px var(--glow);
+      position: relative;
+      animation: fadeIn .9s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity:0; transform: translateY(30px); }
+      to { opacity:1; transform: translateY(0); }
+    }
+    h1 {
+      font-size: 2.4rem;
+      text-align: center;
+      margin-bottom: .75rem;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+    h2 {
+      font-size: 1.05rem;
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 1.8rem;
+      font-weight: 500;
+    }
+    h3 {
+      font-size: 1.2rem;
+      color: var(--primary);
+      border-bottom: 1px solid var(--primary);
+      margin: 1.6rem 0 1rem;
+      padding-bottom: .45rem;
+    }
+    p {
+      margin: .55rem 0;
+      line-height: 1.65;
+      color: var(--text);
+      font-size: 1.02rem;
+    }
+    .badge {
+      display:inline-flex;
+      align-items:center;
+      gap:.45rem;
+      padding:.35rem .7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(56,189,248,.35);
+      background: rgba(56,189,248,.10);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: .9rem;
+    }
+    .metaRow {
+      display:flex; flex-wrap:wrap; gap:.8rem;
+      justify-content:center;
+      margin-top: .8rem;
+    }
+
+    /* tabela */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      overflow: hidden;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.10);
+    }
+    thead {
+      background: rgba(255,255,255,0.06);
+      color: #e5e7eb;
+    }
+    th, td {
+      padding: .85rem .9rem;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      font-size: .95rem;
+      vertical-align: top;
+    }
+    th { text-align:left; font-weight:700; }
+    tbody tr:hover { background: rgba(59,130,246,0.07); }
+
+    /* tabs */
+    .tabs {
+      display:flex;
+      gap:.7rem;
+      flex-wrap:wrap;
+      margin: 1rem 0 1.4rem;
+    }
+    .tabBtn {
+      cursor:pointer;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      padding: .55rem .9rem;
+      border-radius: 999px;
+      font-weight: 600;
+      transition: .18s ease;
+      user-select:none;
+    }
+    .tabBtn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(56,189,248,.45);
+    }
+    .tabBtn.active {
+      background: rgba(59,130,246,0.16);
+      border-color: rgba(59,130,246,0.65);
+      color: #ffffff;
+    }
+    .tabPanel { display:none; }
+    .tabPanel.active { display:block; }
+
+    /* cards grid */
+    .grid {
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+      .pagina { padding: 2rem 1.4rem; }
+    }
+    .card {
+      border: 1px solid rgba(255,255,255,0.10);
+      background: rgba(255,255,255,0.03);
+      border-radius: 16px;
+      padding: 1.1rem 1.2rem;
+      box-shadow: 0 0 18px rgba(0,0,0,0.15);
+    }
+    .cardTitle {
+      font-weight: 800;
+      font-size: 1.05rem;
+      margin-bottom: .25rem;
+      color: #ffffff;
+    }
+    .muted {
+      color: var(--muted);
+      font-size: .95rem;
+      margin-bottom: .7rem;
+    }
+    .kv .k {
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .kv .v {
+      color: var(--text);
+      font-weight: 500;
+    }
+    .kv > div { margin: .25rem 0; }
+
+    .listClean {
+      margin-top: .8rem;
+      padding-left: 1.1rem;
+      line-height: 1.85;
+      color: var(--text);
+      font-size: 1.02rem;
+    }
+    .empty {
+      padding: 1rem;
+      border: 1px dashed rgba(255,255,255,0.18);
+      border-radius: 14px;
+      color: var(--muted);
+      background: rgba(255,255,255,0.02);
+    }
+    .disclaimer {
+      margin-top: 1rem;
+      padding: 1rem 1.1rem;
+      border-radius: 14px;
+      border: 1px solid rgba(56,189,248,.25);
+      background: rgba(56,189,248,.07);
+      color: #dbeafe;
+      font-size: .98rem;
+    }
+    .foot {
+      margin-top: 1.2rem;
+      color: var(--muted);
+      font-size: .9rem;
+      text-align: right;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Página 1 -->
+  <div class="pagina">
+    <h1>Demonstrativo de Lideranças<br>Pedreiras (São Paulo)</h1>
+    <h2>Mapeamento inicial — alinhado ao PT • 10/02/2026</h2>
+
+    <div class="metaRow">
+      <span class="badge">Território: Pedreiras — São Paulo (SP)</span>
+      <span class="badge">Foco: redes locais + mobilização</span>
+      <span class="badge">Recorte: PT</span>
+    </div>
+
+    <h3>Contexto</h3>
+    <p>
+      Abaixo estão listadas pessoas e organizações identificadas na região de <strong>Pedreiras</strong>, no município de
+      <strong>São Paulo</strong>, com potencial de mobilização territorial e social, em um recorte <strong>alinhado ao PT</strong>.
+      Este documento é <strong>apenas um demonstrativo</strong> (mapeamento inicial) e não substitui validação de campo.
+    </p>
+
+
+    <h3>Cabos Eleitorais Tradicionais (prioridade — topo)</h3>
+    <p style="color: var(--muted);">
+      Pessoas com histórico de atuação como cabo eleitoral (campanha, candidato/partido, valores e contato).
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 28%;">Nome</th>
+          <th style="width: 28%;">Candidato</th>
+          <th style="width: 8%; text-align:center;">Partido</th>
+          <th style="width: 14%; text-align:right;">Valor</th>
+          <th style="width: 22%;">Telefone</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+      <tr>
+        <td>JANIA MOREIRA SOUTO</td>
+        <td>ARSELINO ROQUE TATTO</td>
+        <td style="text-align:center;">PT</td>
+        <td style="text-align:right;">R$ 2000,00</td>
+        <td>1180275306</td>
+      </tr>
+    
+
+      <tr>
+        <td>GISELE DE FATIMA F TEIXEIRA</td>
+        <td>ARSELINO ROQUE TATTO</td>
+        <td style="text-align:center;">PT</td>
+        <td style="text-align:right;">R$ 1500,00</td>
+        <td>1151292036</td>
+      </tr>
+    
+
+      <tr>
+        <td>EDILENE RODRIGUES DOS REIS</td>
+        <td>ARSELINO ROQUE TATTO</td>
+        <td style="text-align:center;">PT</td>
+        <td style="text-align:right;">R$ 2000,00</td>
+        <td>1172641170</td>
+      </tr>
+    
+
+      <tr>
+        <td>LUIZ ANTONIO MINGARELI</td>
+        <td>ARSELINO ROQUE TATTO</td>
+        <td style="text-align:center;">PT</td>
+        <td style="text-align:right;">R$ 3000,00</td>
+        <td>1122223084</td>
+      </tr>
+    
+
+      <tr>
+        <td>MAYARA GOMES BERNARDO DE OLIVEIRA</td>
+        <td>ALESSANDRO GUEDES DOS SANTOS</td>
+        <td style="text-align:center;">PT</td>
+        <td style="text-align:right;">R$ 800,00</td>
+        <td>1157624163</td>
+      </tr>
+    
+      </tbody>
+    </table>
+
+    <div class="foot">Quadrify • Relatório interno</div>
+  </div>
+
+
+  <!-- Página 2 -->
+  <div class="pagina">
+    <h1>Base Organizada por Tipo</h1>
+    <h2>Clique em cada categoria para visualizar os nomes e dados disponíveis</h2>
+
+    <div class="tabs" id="tabs">
+      <div class="tabBtn active" data-tab="tab-cabos">Cabos Eleitorais</div>
+      <div class="tabBtn" data-tab="tab-catolica">Igreja Católica</div>
+      <div class="tabBtn" data-tab="tab-evangelica">Igreja Evangélica</div>
+      <div class="tabBtn" data-tab="tab-orgs">Organizações Comunitárias</div>
+      <div class="tabBtn" data-tab="tab-conselho">Conselho Participativo Municipal</div>
+    </div>
+
+    <div class="tabPanel active" id="tab-cabos">
+      <h3>Cabos Eleitorais Tradicionais</h3>
+      <div class="grid">
+        
+          <div class="card">
+            <div class="cardTitle">JANIA MOREIRA SOUTO</div>
+            <div class="muted">Cabo eleitoral (tradicional)</div>
+            <div class="kv">
+              <div><span class="k">Candidato:</span> <span class="v">ARSELINO ROQUE TATTO</span></div>
+              <div><span class="k">Partido:</span> <span class="v">PT</span></div>
+              <div><span class="k">Valor:</span> <span class="v">R$ 2000,00</span></div>
+              <div><span class="k">Telefone:</span> <span class="v">1180275306</span></div>
+            </div>
+          </div>
+        
+
+          <div class="card">
+            <div class="cardTitle">GISELE DE FATIMA F TEIXEIRA</div>
+            <div class="muted">Cabo eleitoral (tradicional)</div>
+            <div class="kv">
+              <div><span class="k">Candidato:</span> <span class="v">ARSELINO ROQUE TATTO</span></div>
+              <div><span class="k">Partido:</span> <span class="v">PT</span></div>
+              <div><span class="k">Valor:</span> <span class="v">R$ 1500,00</span></div>
+              <div><span class="k">Telefone:</span> <span class="v">1151292036</span></div>
+            </div>
+          </div>
+        
+
+          <div class="card">
+            <div class="cardTitle">EDILENE RODRIGUES DOS REIS</div>
+            <div class="muted">Cabo eleitoral (tradicional)</div>
+            <div class="kv">
+              <div><span class="k">Candidato:</span> <span class="v">ARSELINO ROQUE TATTO</span></div>
+              <div><span class="k">Partido:</span> <span class="v">PT</span></div>
+              <div><span class="k">Valor:</span> <span class="v">R$ 2000,00</span></div>
+              <div><span class="k">Telefone:</span> <span class="v">1172641170</span></div>
+            </div>
+          </div>
+        
+
+          <div class="card">
+            <div class="cardTitle">LUIZ ANTONIO MINGARELI</div>
+            <div class="muted">Cabo eleitoral (tradicional)</div>
+            <div class="kv">
+              <div><span class="k">Candidato:</span> <span class="v">ARSELINO ROQUE TATTO</span></div>
+              <div><span class="k">Partido:</span> <span class="v">PT</span></div>
+              <div><span class="k">Valor:</span> <span class="v">R$ 3000,00</span></div>
+              <div><span class="k">Telefone:</span> <span class="v">1122223084</span></div>
+            </div>
+          </div>
+        
+
+          <div class="card">
+            <div class="cardTitle">MAYARA GOMES BERNARDO DE OLIVEIRA</div>
+            <div class="muted">Cabo eleitoral (tradicional)</div>
+            <div class="kv">
+              <div><span class="k">Candidato:</span> <span class="v">ALESSANDRO GUEDES DOS SANTOS</span></div>
+              <div><span class="k">Partido:</span> <span class="v">PT</span></div>
+              <div><span class="k">Valor:</span> <span class="v">R$ 800,00</span></div>
+              <div><span class="k">Telefone:</span> <span class="v">1157624163</span></div>
+            </div>
+          </div>
+        
+      </div>
+    </div>
+
+    <div class="tabPanel" id="tab-catolica">
+      <h3>Igreja Católica</h3>
+      <div class="grid">
+        
+          <div class="card">
+            <div class="cardTitle">Paróquia Verbo Encarnado</div>
+            <div class="muted">Igreja Católica</div>
+            <div class="kv">
+              <div><span class="k">Responsável:</span> <span class="v">Pe. Fábio de Sousa Rodrigues</span></div>
+              <div><span class="k">Telefone:</span> <span class="v">11 5560-1335</span></div>
+            </div>
+          </div>
+        
+
+          <div class="card">
+            <div class="cardTitle">Paróquia S. Francisco Xavier - Diocese Sto. Amaro</div>
+            <div class="muted">Igreja Católica</div>
+            <div class="kv">
+              <div><span class="k">Responsável:</span> <span class="v">Pe. Ignazio Lastrico</span></div>
+              <div><span class="k">Telefone:</span> <span class="v">(11) 56127572</span></div>
+            </div>
+          </div>
+        
+      </div>
+    </div>
+
+    <div class="tabPanel" id="tab-evangelica">
+      <h3>Igreja Evangélica</h3>
+      <div class="grid">
+        
+          <div class="card">
+            <div class="cardTitle">Igreja Evangélica Congregacional Água da vida em Pedreira.</div>
+            <div class="muted">Igreja Evangélica</div>
+            <div class="kv">
+              <div><span class="k">Responsável:</span> <span class="v">—</span></div>
+              <div><span class="k">Telefone:</span> <span class="v">1156116000</span></div>
+            </div>
+          </div>
+        
+
+          <div class="card">
+            <div class="cardTitle">Igreja Batista Represa Nova</div>
+            <div class="muted">Igreja Evangélica</div>
+            <div class="kv">
+              <div><span class="k">Responsável:</span> <span class="v">—</span></div>
+              <div><span class="k">Telefone:</span> <span class="v">1136376811</span></div>
+            </div>
+          </div>
+        
+
+          <div class="card">
+            <div class="cardTitle">Igreja Adventista do 7 Dia - Pedreira</div>
+            <div class="muted">Igreja Evangélica</div>
+            <div class="kv">
+              <div><span class="k">Responsável:</span> <span class="v">—</span></div>
+              <div><span class="k">Telefone:</span> <span class="v">11999394034</span></div>
+            </div>
+          </div>
+        
+
+          <div class="card">
+            <div class="cardTitle">Igreja Evangélica Batista em Ferreira</div>
+            <div class="muted">Igreja Evangélica</div>
+            <div class="kv">
+              <div><span class="k">Responsável:</span> <span class="v">—</span></div>
+              <div><span class="k">Telefone:</span> <span class="v">1137425149</span></div>
+            </div>
+          </div>
+        
+
+          <div class="card">
+            <div class="cardTitle">Igreja Batista Renovada Lugar Forte (Pedreira)</div>
+            <div class="muted">Igreja Evangélica</div>
+            <div class="kv">
+              <div><span class="k">Responsável:</span> <span class="v">—</span></div>
+              <div><span class="k">Telefone:</span> <span class="v">11991722233</span></div>
+            </div>
+          </div>
+        
+      </div>
+    </div>
+
+    <div class="tabPanel" id="tab-orgs">
+      <h3>Organizações Comunitárias</h3>
+      <div class="grid">
+        
+          <div class="card">
+            <div class="cardTitle">Movimento Popular de Saúde</div>
+            <div class="muted">Organização comunitária</div>
+            <div class="kv">
+              <div><span class="k">Responsável:</span> <span class="v">Dimitri Auad</span></div>
+              <div><span class="k">Telefone:</span> <span class="v">—</span></div>
+            </div>
+          </div>
+        
+
+          <div class="card">
+            <div class="cardTitle">Periferia Reflexiva</div>
+            <div class="muted">Organização comunitária</div>
+            <div class="kv">
+              <div><span class="k">Responsável:</span> <span class="v">Mayara Torres</span></div>
+              <div><span class="k">Telefone:</span> <span class="v">1188082991</span></div>
+            </div>
+          </div>
+        
+
+          <div class="card">
+            <div class="cardTitle">CEAP Pedreira</div>
+            <div class="muted">Organização comunitária</div>
+            <div class="kv">
+              <div><span class="k">Responsável:</span> <span class="v">CEAP Pedreira</span></div>
+              <div><span class="k">Telefone:</span> <span class="v">—</span></div>
+            </div>
+          </div>
+        
+
+          <div class="card">
+            <div class="cardTitle">CECASUL</div>
+            <div class="muted">Organização comunitária</div>
+            <div class="kv">
+              <div><span class="k">Responsável:</span> <span class="v">CECASUL</span></div>
+              <div><span class="k">Telefone:</span> <span class="v">—</span></div>
+            </div>
+          </div>
+        
+
+          <div class="card">
+            <div class="cardTitle">Associação dos Morados do Jardim das laranjeiras</div>
+            <div class="muted">Organização comunitária</div>
+            <div class="kv">
+              <div><span class="k">Responsável:</span> <span class="v">Sebastiana Bento De Carvalho</span></div>
+              <div><span class="k">Telefone:</span> <span class="v">—</span></div>
+            </div>
+          </div>
+        
+
+          <div class="card">
+            <div class="cardTitle">ASSOCIACAO DE APOIO A FAMILIA AO GRUPO E A COMUNIDADE SAO PAULO</div>
+            <div class="muted">Organização comunitária</div>
+            <div class="kv">
+              <div><span class="k">Responsável:</span> <span class="v">—</span></div>
+              <div><span class="k">Telefone:</span> <span class="v">11 5543-1851</span></div>
+            </div>
+          </div>
+        
+      </div>
+    </div>
+
+    <div class="tabPanel" id="tab-conselho">
+      <h3>Conselho Participativo Municipal</h3>
+      <p style="color: var(--muted);">Lista nominal (sem outros campos).</p>
+      <ul class='listClean'><li>Rafaela dos Santos Abranches</li>
+<li>Elza Dias Leite</li>
+<li>Valdice Ferreira dos Santos</li>
+<li>Jonas de Castro Dias</li>
+<li>Valter Jackson Santana Santos</li>
+<li>Rita de Cássia</li>
+<li>Rickson Lopes</li></ul>
+    </div>
+
+    <div class="foot">Quadrify • Relatório interno</div>
+  </div>
+
+  <script>
+    (function() {
+      const btns = Array.from(document.querySelectorAll('.tabBtn'));
+      const panels = Array.from(document.querySelectorAll('.tabPanel'));
+
+      function activate(tabId) {
+        btns.forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+        panels.forEach(p => p.classList.toggle('active', p.id === tabId));
+      }
+
+      btns.forEach(b => {
+        b.addEventListener('click', () => activate(b.dataset.tab));
+      });
+    })();
+  </script>
+
+</body>
+</html>
